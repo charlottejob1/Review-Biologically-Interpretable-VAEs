@@ -1,0 +1,489 @@
+{
+    "names_datasets": [
+        "Kang_PBMC",
+        "PBMC_8K",
+        "PBMC_30K",
+        "PBMC_60K",
+        "BRCA_EMTAB8107",
+        "BRCA_GSE114727",
+        "BRCA_GSE176078",
+        "BRCA_GSE161529",
+        "CHOL_GSE138709",
+        "HB_GSE180665",
+        "LIHC_GSE140228_10x",
+        "PAAD_CRA001160",
+        "PAAD_GSE162708"
+    ],
+    "pmVAE": {
+        "Kang_PBMC": {
+            "batch_size": 64,
+            "module_latent_dim": 4,
+            "hidden_layers": [12],
+            "add_auxiliary_module": True,
+            "beta": 1e-05,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 0.001,
+            "n_epochs": 1200,
+            "value_resolution": 0.2
+        },
+        "PBMC_8K": {
+            "batch_size": 256,
+            "module_latent_dim": 8,
+            "hidden_layers": [12],
+            "add_auxiliary_module": True,
+            "beta": 6.705063e-06,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 0.000042,
+            "n_epochs": 1200,
+            "value_resolution": 0.1
+        },
+        "PBMC_30K": {
+            "batch_size": 256,
+            "module_latent_dim": 6,
+            "hidden_layers": [8],
+            "add_auxiliary_module": True,
+            "beta": 4.47623e-08,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 0.00218,
+            "n_epochs": 1200,
+            "value_resolution": 0.1
+        },
+        "PBMC_60K": {
+            "batch_size": 1024,
+            "module_latent_dim": 6,
+            "hidden_layers": [12],
+            "add_auxiliary_module": True,
+            "beta": 2.53e-08,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 1.49e-05,
+            "n_epochs": 1200,
+            "value_resolution": 0.1
+        },
+        "PAAD_CRA001160": {
+            "batch_size": 256,
+            "module_latent_dim": 8,
+            "hidden_layers": [16],
+            "add_auxiliary_module": True,
+            "beta": 1.2724e-05,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 0.002267,
+            "n_epochs": 1200,
+            "value_resolution": 0.3
+        },
+        "BRCA_EMTAB8107": {
+            "batch_size": 512,
+            "module_latent_dim": 6,
+            "hidden_layers": [16],
+            "add_auxiliary_module": True,
+            "beta": 3.9696e-06,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 1.38e-5,
+            "n_epochs": 1200,
+            "value_resolution": 0.1
+        },
+        "PAAD_GSE162708":{
+            "batch_size": 512,
+            "module_latent_dim": 8,
+            "hidden_layers": [16],
+            "add_auxiliary_module": True,
+            "beta": 1.2724e-05,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 0.00226,
+            "n_epochs": 1200,
+            "value_resolution": 0.1
+        },
+        "CHOL_GSE138709":{
+            "batch_size": 512,
+            "module_latent_dim": 8,
+            "hidden_layers": [16],
+            "add_auxiliary_module": True,
+            "beta": 1.53e-09,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 0.0081,
+            "n_epochs": 1200,
+            "value_resolution": 0.1
+        },
+        "HB_GSE180665":{
+            "batch_size": 512,
+            "module_latent_dim": 8,
+            "hidden_layers": [12],
+            "add_auxiliary_module": True,
+            "beta": 1.53e-09,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 0.0081,
+            "n_epochs": 1200,
+            "value_resolution": 0.1
+        },
+         "BRCA_GSE176078":{
+            "batch_size": 512,
+            "module_latent_dim": 8,
+            "hidden_layers": [16],
+            "add_auxiliary_module": True,
+            "beta": 1.532e-09,
+            "kernel_initializer": "he_uniform",
+            "bias_initializer": "zero",
+            "activation": "elu",
+            "lr": 0.00812,
+            "n_epochs": 1200,
+            "value_resolution": 0.1
+        }
+    },
+    "Vega": {
+        "Kang_PBMC": {
+            "n_epochs": 1000,
+            "lr": 1e-4,
+            "batch_size": 64,
+            "beta": 0.00005,
+            "dropout": 0.5,
+            "val_resolution": 0.2,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        },
+        "PBMC_30K": {
+            "n_epochs": 1000,
+            "lr": 0.00062,
+            "batch_size": 256,
+            "beta": 0.00023,
+            "dropout": 0.0452,
+            "val_resolution": 0.2,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        },
+        "PBMC_8K": {
+            "n_epochs": 1000,
+            "lr": 0.00062187,
+            "batch_size": 256,
+            "beta": 0.000233864,
+            "dropout": 0.0452273,
+            "val_resolution": 0.5,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        },
+        "PBMC_60K": {
+            "n_epochs": 1000,
+            "lr": 0.00314288,
+            "batch_size": 256,
+            "beta": 0.000659871,
+            "dropout": 0.181825,
+            "val_resolution": 0.1,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        },
+        "PAAD_CRA001160": {
+            "n_epochs": 2000,
+            "lr": 0.00314,
+            "batch_size": 64,
+            "beta": 0.00066,
+            "dropout": 0.182,
+            "val_resolution": 0.1,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        },
+        "PAAD_GSE162708": {
+            "n_epochs": 1000,
+            "lr": 0.00062,
+            "batch_size": 256,
+            "beta":0.00023,
+            "dropout": 0.04522,
+            "val_resolution": 0.2,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        },
+        "BRCA_EMTAB8107":{
+            "n_epochs": 1000,
+            "lr": 0.002347,
+            "batch_size": 128,
+            "beta":1.8537e-5,
+            "dropout": 0.0740,
+            "val_resolution": 0.1,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        },
+        "CHOL_GSE138709":{
+            "n_epochs": 1000,
+            "lr": 0.002550,
+            "batch_size": 128,
+            "beta":7.0072e-9,
+            "dropout": 0.015636,
+            "val_resolution": 0.1,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        },
+        "HB_GSE180665":{
+            "n_epochs": 1000,
+            "lr": 0.00062,
+            "batch_size": 256,
+            "beta":0.0002338,
+            "dropout": 0.045227,
+            "val_resolution": 0.1,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        },
+        "BRCA_GSE176078":{
+            "n_epochs": 1000,
+            "lr": 0.00062,
+            "batch_size": 256,
+            "beta":0.00023,
+            "dropout": 0.04522,
+            "val_resolution": 0.1,
+            "train_p": 25,
+            "test_p": 25,
+            "dev": "device",
+            "save_path": False,
+            "pos_dec": True
+        }
+    },
+    "OntoVAE": {
+        "Kang_PBMC": {
+            "lr": 1e-4,
+            "kl_coeff": 1e-4,
+            "batch_size": 128,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.1
+        },
+        "PBMC_8K": {
+            "lr": 0.01,
+            "kl_coeff": 0.022,
+            "batch_size": 256,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.1
+        },
+        "PBMC_30K": {
+            "lr": 0.01,
+            "kl_coeff": 0.01,
+            "batch_size": 256,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.1
+        },
+        "PBMC_60K": {
+            "lr": 0.01,
+            "kl_coeff": 0.07,
+            "batch_size": 256,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.1
+        },
+        "PAAD_CRA001160": {
+            "lr": 0.01,
+            "kl_coeff": 0.07,
+            "batch_size": 256,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.1
+        },
+        "PAAD_GSE162708": {
+            "lr": 0.01,
+            "kl_coeff": 0.0001,
+            "batch_size": 256,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.2
+        },
+        "CHOL_GSE138709":{
+            "lr": 0.01,
+            "kl_coeff": 0.0007,
+            "batch_size": 256,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.2
+        },
+        "HB_GSE180665":{
+            "lr": 0.01,
+            "kl_coeff": 0.09,
+            "batch_size": 256,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.2
+        },
+        "BRCA_EMTAB8107":{
+            "lr": 0.01,
+            "kl_coeff": 0.05,
+            "batch_size": 256,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.1
+        },
+        "BRCA_GSE176078":{
+            "lr": 1e-2,
+            "kl_coeff": 0.07,
+            "batch_size": 256,
+            "n_epochs": 300,
+            "test_size": 0.1,
+            "resolution_value": 0.1
+        }
+    },
+    "VanillaVAE": {
+        "Kang_PBMC": {
+            "batch_size": 256,
+            "n_latent": 100,
+            "hidden_layers": [512, 256],
+            "dropout": 0.023225,
+            "beta": 0.002146,
+            "lr": 0.000348,
+            "resolution_value": 0.2,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        },
+        "PBMC_30K": {
+            "batch_size": 512,
+            "n_latent": 200,
+            "hidden_layers": [400, 400, 400],
+            "dropout": 0.216,
+            "beta": 0.000528,
+            "lr": 8.18e-05,
+            "resolution_value": 0.2,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        },
+        "PBMC_8K": {
+            "batch_size": 512,
+            "n_latent": 50,
+            "hidden_layers": [512, 256],
+            "dropout": 0.212578,
+            "beta": 0.06284239,
+            "lr": 3.5e-05,
+            "resolution_value": 0.2,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        },
+        "PBMC_60K": {
+            "batch_size": 512,
+            "n_latent": 150,
+            "hidden_layers": [300, 300, 300],
+            "dropout": 0.469749,
+            "beta": 0.094666,
+            "lr": 0.008105,
+            "resolution_value": 0.1,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        },
+        "PAAD_CRA001160": {
+            "batch_size": 256,
+            "n_latent": 500,
+            "hidden_layers": [1000, 1000, 1000],
+            "dropout": 0.194,
+            "beta": 8.47e-06,
+            "lr": 1.37e-05,
+            "resolution_value": 0.1,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        },
+        "PAAD_GSE162708":{
+            "batch_size": 512,
+            "n_latent": 150,
+            "hidden_layers": [1000, 500, 300, 300],
+            "dropout": 0.0806,
+            "beta": 4.0528e-6,
+            "lr": 1.7019e-5,
+            "resolution_value": 0.1,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        },
+        "BRCA_EMTAB8107":{
+            "batch_size": 256,
+            "n_latent": 500,
+            "hidden_layers": [1000, 1000, 1000],
+            "dropout": 0.1943,
+            "beta": 8.47e-06,
+            "lr": 1.36672e-5,
+            "resolution_value": 0.1,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        },
+        "CHOL_GSE138709":{
+            "batch_size": 256,
+            "n_latent": 100,
+            "hidden_layers": [512, 256],
+            "dropout": 0.023225,
+            "beta": 0.00214,
+            "lr": 0.00034,
+            "resolution_value": 0.1,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        },
+        "HB_GSE180665":{
+            "batch_size": 512,
+            "n_latent": 150,
+            "hidden_layers": [1000, 500, 300, 300],
+            "dropout": 0.0806,
+            "beta": 4.0528e-6,
+            "lr": 1.7019e-5,
+            "resolution_value": 0.1,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        },
+        "BRCA_GSE176078":{
+            "batch_size": 256,
+            "n_latent": 500,
+            "hidden_layers": [1000, 1000, 1000],
+            "dropout": 0.19433,
+            "beta": 8.4717e-6,
+            "lr": 1.3667e-5,
+            "resolution_value": 0.1,
+            "train_patience": 25,
+            "test_patience": 25,
+            "random_seed": 42
+        }
+        
+    }
+}
+
+
+

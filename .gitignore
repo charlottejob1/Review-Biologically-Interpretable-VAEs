@@ -1,0 +1,45 @@
+# --- Large scRNA-seq data (download separately; see README) ---
+data/*.h5
+data/*.h5ad
+data/*.tsv
+datasets/**/*.h5
+datasets/**/*.h5ad
+datasets/**/*.tsv
+*_expression.h5
+*_CellMetainfo_table.tsv
+
+# Keep folder layout in the repo
+!data/.gitkeep
+!datasets/
+!datasets/tischdb/
+!datasets/tischdb/.gitkeep
+
+# --- Large pre-trained checkpoints (pmVAE, OntoVAE — train locally; see README) ---
+trained models/pmVAE/**
+!trained models/pmVAE/
+!trained models/pmVAE/**/
+!trained models/pmVAE/**/.gitkeep
+
+trained models/OntoVAE/**/*.pt
+trained models/OntoVAE/**/checkpoint
+trained models/OntoVAE/**/*.data-*
+
+# --- Generated outputs (recreated by notebooks) ---
+outputs/
+
+# --- Python / Jupyter ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Conda ---
+*.conda

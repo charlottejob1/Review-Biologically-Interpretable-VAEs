@@ -1,0 +1,23 @@
+{
+    "use_batch_norm_enc": true,
+    "use_layer_norm_enc": false,
+    "use_activation_enc": true,
+    "activation_fn_enc": "torch.nn.modules.activation.ReLU",
+    "bias_enc": true,
+    "hidden_layers_enc": 2,
+    "inject_covariates_enc": false,
+    "drop_enc": 0.2,
+    "z_drop": 0.5,
+    "root_layer_latent": false,
+    "latent_dim": 128,
+    "neuronnum": 3,
+    "use_batch_norm_dec": false,
+    "use_layer_norm_dec": false,
+    "use_activation_dec": false,
+    "use_activation_lat": false,
+    "activation_fn_dec": "torch.nn.modules.activation.ReLU",
+    "rec_activation": null,
+    "bias_dec": true,
+    "inject_covariates_dec": false,
+    "drop_dec": 0
+}

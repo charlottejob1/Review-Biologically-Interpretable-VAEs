@@ -1,0 +1,36 @@
+# Vega (VEGA) — GPU (Linux x86_64 + NVIDIA)
+#
+# Requires NVIDIA driver compatible with CUDA 10.2.
+# If solve fails, try cudatoolkit=10.1 instead of 10.2.
+#
+# Create:
+#   conda env create -f environments/vega_env_gpu.yml
+#
+# Activate: conda activate vega-gpu
+#
+# Verify GPU:
+#   python -c "import torch; print(torch.cuda.is_available())"
+#
+name: vega-gpu
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.7
+  - pytorch=1.5.1
+  - torchvision=0.6.1
+  - cudatoolkit=10.2
+  - pip
+  - pip:
+      - numpy==1.17.5
+      - scipy==1.4.1
+      - pandas
+      - scikit-learn
+      - networkx
+      - seaborn
+      - scanpy==1.5.1
+      - umap-learn==0.4.6
+      - vega
+      - jupyter
+      - ipykernel

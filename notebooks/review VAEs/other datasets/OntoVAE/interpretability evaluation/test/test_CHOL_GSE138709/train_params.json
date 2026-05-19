@@ -1,0 +1,13 @@
+{
+    "train_size": 0.9,
+    "seed": 42,
+    "lr": 0.01,
+    "kl_coeff": 0.0007,
+    "batch_size": 256,
+    "optimizer": "torch.optim.adamw.AdamW",
+    "pos_weights": true,
+    "use_rec_weights": false,
+    "epochs": 300,
+    "early_stopping": true,
+    "patience": 10
+}

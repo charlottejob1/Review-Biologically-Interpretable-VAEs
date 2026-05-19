@@ -1,0 +1,36 @@
+# Vega (VEGA) — CPU only (conda cpuonly, no cudatoolkit)
+#
+# Linux:
+#   conda env create -f environments/vega_env.yml
+#
+# Apple Silicon Mac:
+#   CONDA_SUBDIR=osx-64 conda env create -f environments/vega_env.yml
+#   or:  bash environments/create_vega_env.sh cpu
+#
+# GPU on Linux → environments/vega_env_gpu.yml
+#
+# Activate: conda activate vega
+#
+name: vega
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.7
+  - pytorch=1.5.1
+  - torchvision=0.6.1
+  - cpuonly
+  - pip
+  - pip:
+      - numpy==1.17.5
+      - scipy==1.4.1
+      - pandas
+      - scikit-learn
+      - networkx
+      - seaborn
+      - scanpy==1.5.1
+      - umap-learn==0.4.6
+      - vega
+      - jupyter
+      - ipykernel

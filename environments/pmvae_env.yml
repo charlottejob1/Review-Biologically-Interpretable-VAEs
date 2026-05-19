@@ -1,0 +1,24 @@
+# pmVAE (pathway-informed VAE, TensorFlow)
+# Create:  conda env create -f environments/pmvae_env.yml
+# Activate: conda activate pmvae
+# Then install pmvae source: pip install -e /path/to/pmvae
+name: pmvae
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8.20
+  - pip
+  - pip:
+      - anndata
+      - pandas
+      - numpy
+      - scipy
+      - scikit-learn
+      - tqdm
+      - "tensorflow<2.14"
+      - scanpy
+      - matplotlib
+      - umap-learn
+      - jupyter
+      - ipykernel

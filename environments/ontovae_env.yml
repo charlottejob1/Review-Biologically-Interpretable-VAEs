@@ -1,0 +1,27 @@
+# OntoVAE (cobra-ai)
+# Create:  conda env create -f environments/ontovae_env.yml
+# Activate: conda activate ontovae
+name: ontovae
+channels:
+  - conda-forge
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - cobra-ai
+      - anndata
+      - pandas
+      - numpy
+      - tqdm
+      - scanpy
+      - scipy
+      - scikit-learn
+      - seaborn
+      - matplotlib
+      - plotly
+      - umap-learn
+      - xgboost
+      - jupyter
+      - ipykernel
