@@ -14,52 +14,6 @@ This repository provides code, notebooks, and utilities to reproduce the **repre
 
 ---
 
-## Table of contents
-
-1. [Repository structure](#repository-structure)
-2. [Prerequisites](#prerequisites)
-3. [Step 1 — Create conda environments](#step-1--create-conda-environments)
-4. [Step 2 — Model source code (optional clone)](#step-2--model-source-code-optional-clone)
-5. [Step 3 — Data and trained models](#step-3--data-and-trained-models)
-6. [Utilities overview](#utilities-overview)
-7. [Notebooks workflow (steps 1–6)](#notebooks-workflow-steps-16)
-8. [Running a quick test](#running-a-quick-test)
-9. [Additional datasets (TISCH2)](#additional-datasets-tisch2)
-10. [Troubleshooting](#troubleshooting)
-
----
-
-## Repository structure
-
-```
-.
-├── environments/              # Conda environment YAML files (one per model)
-├── models_reproductibility/   # Cloned upstream repos (Vega, pmVAE, OntoVAE)
-├── trained models/            # Vega checkpoint only (see Step 3)
-├── data/                      # Local copy of example data (not on GitHub — see Step 3)
-├── datasets/tischdb/          # Path used by notebooks for expression + metadata
-├── outputs/                   # Model outputs (generated locally; not on GitHub)
-├── utils/
-│   ├── utils_evaluation/      # Representation learning, clustering, classification
-│   └── utils_interpretability/  # Interpretability framework (shared + model-specific)
-└── notebooks/
-    └── review VAEs/other datasets/
-        ├── vega/
-        ├── pmVAE/
-        └── OntoVAE/
-```
-
----
-
-## Prerequisites
-
-- [Conda](https://docs.conda.io/en/latest/miniconda.html) (Miniconda or Anaconda)
-- **Git** (if you clone model repositories yourself)
-- For **Vega GPU** training: Linux with NVIDIA GPU (CUDA 10.2)
-- For **Apple Silicon Mac**: Vega CPU env uses `osx-64` (Rosetta); see [Vega on Mac](#vega-on-apple-silicon)
-
----
-
 ## Step 1 — Create conda environments
 
 Three separate environments are required because each model depends on a different Python version and deep-learning stack. All environment files are in `environments/`.
@@ -96,12 +50,6 @@ Verify GPU: `python -c "import torch; print(torch.cuda.is_available())"`
 ```bash
 conda env create -f environments/pmvae_env.yml
 conda activate pmvae
-```
-
-Then install the pmVAE package from source (included under `models_reproductibility/`):
-
-```bash
-pip install -e models_reproductibility/pmvae/pmvae
 ```
 
 ### OntoVAE
@@ -274,12 +222,13 @@ File names include **`step1` … `step6`** to match the article. Run them **in o
 
 ## Running a quick test
 
-Minimal check with the provided PBMC_8K example (pmVAE interpretability):
+Minimal check with **Vega** on **Linux with GPU** (PBMC_8K interpretability). Vega is a good default: its checkpoint is in the repository, so you can start from step 2.
 
 ```bash
-# 1. Environment
-conda activate pmvae
-pip install -e models_reproductibility/pmvae/pmvae
+# 1. Environment (GPU)
+conda env create -f environments/vega_env_gpu.yml
+conda activate vega-gpu
+python -c "import torch; print(torch.cuda.is_available())"
 
 # 2. Data (download PBMC_8K from TISCH2 first — see Step 3)
 mkdir -p datasets/tischdb
@@ -287,37 +236,18 @@ cp /path/to/PBMC_8K_expression.h5 datasets/tischdb/
 cp /path/to/PBMC_8K_CellMetainfo_table.tsv datasets/tischdb/
 
 # 3. Outputs
-mkdir -p outputs/pmVAE/data\ info
+mkdir -p outputs/Vega
 
-# 4. Run step 1 for pmVAE (weights not in repo), then step 2+ notebooks
+# 4. Open notebooks (vega-gpu kernel), set name_dataset = "PBMC_8K"
+#    Checkpoint: trained models/Vega/trained_vega_original_PBMC_8K.pt
+#    Run from step 2: vega_get_pathway_perturbations_step2.ipynb → step 3, 4, ...
 ```
 
----
-
-## Additional datasets (TISCH2)
-
-The example uses **PBMC_8K** from the [TISCH2](https://tisch.compbio.cn/) database (Tumor Immune Single-cell Hub 2). TISCH2 provides pan-cancer scRNA-seq data with curated cell-type annotations in the tumor microenvironment. All `.h5` / metadata `.tsv` files must be obtained from TISCH2 (or your own pipeline) and placed under `datasets/tischdb/`; they are excluded from this repository via `.gitignore`.
-
-To analyse other datasets:
-
-1. Browse and download datasets at **[https://tisch.compbio.cn/](https://tisch.compbio.cn/)**
-2. Export or convert to:
-   - `{dataset_name}_expression.h5` (10x format)
-   - `{dataset_name}_CellMetainfo_table.tsv` (metadata with cell-type labels)
-3. Place both files in `datasets/tischdb/`
-4. Set `name_dataset = "<dataset_name>"` in the notebook (matching the file prefix)
+On CPU only, use `vega_env.yml` and `conda activate vega` instead.
 
 ---
 
-## Troubleshooting
-
-### Path errors in notebooks
-
-- **Input data:** `REPO_ROOT / "datasets" / "tischdb" /`
-- **Results / figures:** `REPO_ROOT / "outputs" / <ModelName> /`
-- **OntoVAE pathway tables:** `notebooks/review VAEs/perturbation/OntoVAE/data info/`
-
-### Kernel / package mismatch
+## Kernel / package mismatch
 
 Each model notebook must run in its own conda environment (`vega`, `pmvae`, or `ontovae`). Mixing environments will cause import or CUDA errors.
 
