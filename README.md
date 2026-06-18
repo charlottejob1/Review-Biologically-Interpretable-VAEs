@@ -8,9 +8,9 @@ This repository provides code, notebooks, and utilities to reproduce the **repre
 
 | Model | Framework | Environment |
 |-------|-----------|-------------|
-| **Vega** (VEGA) | PyTorch | `vega` / `vega-gpu` |
+| **Vega** | PyTorch | `vega` / `vega-gpu` |
 | **pmVAE** | TensorFlow | `pmvae` |
-| **OntoVAE** | cobra-ai | `ontovae` |
+| **OntoVAE** | PyTorch | `ontovae` |
 
 ---
 
